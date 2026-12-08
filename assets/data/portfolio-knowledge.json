@@ -1,7 +1,7 @@
 [
   {
     "title": "Professional profile",
-    "text": "I'm Abhishek Kumar, a Data and Software Engineer and NIT Delhi graduate with a B.Tech in Electronics and Communication Engineering and a minor in Artificial Intelligence and Machine Learning. I completed my Data Engineering internship at Sigmoid, working on production data pipelines across 14+ global markets. I enjoy building reliable data systems, intelligent applications and practical software solutions using Python, SQL, PySpark, Azure Databricks and modern AI tools.",
+    "text": "I'm Abhishek Kumar, an AI and Data Engineer and NIT Delhi graduate with a B.Tech in Electronics and Communication Engineering and a minor in Artificial Intelligence and Machine Learning. I completed my Data Engineering internship at Sigmoid, working on production data pipelines across 14+ global markets. I enjoy building reliable data systems, intelligent applications and practical software solutions using Python, SQL, PySpark, Azure Databricks and modern AI tools.",
     "page": "about",
     "tags": "about background engineer introduction hire profile"
   },
@@ -54,8 +54,8 @@
     "tags": "skills expertise achievement"
   },
   {
-    "title": "450+ Coding Problems",
-    "text": "I solved 450+ DSA, SQL and database problems on LeetCode.",
+    "title": "500+ LeetCode Problems Solved",
+    "text": "I solved 500+ DSA, SQL and database problems on LeetCode.",
     "page": "about",
     "tags": "skills expertise achievement"
   },
@@ -129,56 +129,56 @@
     "title": "EdTech Learning Analytics Pipeline",
     "text": "I built an end-to-end ETL pipeline with Bronze, Silver and Gold layers, learner analytics and Snowflake PII masking. PySpark · Delta Lake · Snowflake · OneLake",
     "page": "projects",
-    "tags": "project application architecture demo source code",
+    "tags": "project application architecture demo source code EdTech Learning Analytics Pipeline  Delta Lake   Snowflake   OneLake",
     "url": "https://github.com/DynamicAk/Edtech_learning_analytics_pipeline"
   },
   {
     "title": "NSE Intelligence",
     "text": "I built a local AI chatbot for Indian stock market intelligence, live quotes, RSS news, RAG and MCP tools. LangChain · LlamaIndex · Ollama · ChromaDB · FastMCP",
     "page": "projects",
-    "tags": "project application architecture demo source code",
+    "tags": "project application architecture demo source code NSE Intelligence  LlamaIndex   Ollama   ChromaDB   FastMCP",
     "url": "https://github.com/DynamicAk/nse_intelligence"
   },
   {
     "title": "Kirana Rate Board",
     "text": "I built a mobile-first grocery price board with multilingual fuzzy search, offline access and real-time synchronization. JavaScript · Firebase · PWA · Levenshtein",
     "page": "projects",
-    "tags": "project application architecture demo source code",
+    "tags": "project application architecture demo source code Kirana Rate Board  Firebase   PWA   Levenshtein",
     "url": "https://github.com/DynamicAk/kirana-rate-board"
   },
   {
     "title": "Smart Toll Management System",
     "text": "I explored GPS-based tolling and automatic vehicle plate recognition using computer vision. Python · YOLOv8 · OCR · OpenCV",
     "page": "projects",
-    "tags": "project application architecture demo source code",
+    "tags": "project application architecture demo source code Smart Toll Management System  YOLOv8   OCR   OpenCV",
     "url": "https://github.com/DynamicAk/Smart_toll_system"
   },
   {
     "title": "ChurnShield AI",
     "text": "I built a customer churn prediction workflow with feature engineering, model comparison, threshold tuning and a Streamlit dashboard. Python · Scikit-learn · LightGBM · Streamlit",
     "page": "projects",
-    "tags": "project application architecture demo source code",
+    "tags": "project application architecture demo source code ChurnShield AI  Scikit-learn   LightGBM   Streamlit",
     "url": "https://github.com/DynamicAk/customerchurnPrediction"
   },
   {
     "title": "Folder Locker",
     "text": "I built a Windows desktop utility for password-based folder encryption and decryption. Python · Tkinter · Fernet · PyInstaller",
     "page": "projects",
-    "tags": "project application architecture demo source code",
+    "tags": "project application architecture demo source code Folder Locker  Tkinter   Fernet   PyInstaller",
     "url": "https://github.com/DynamicAk/lockfolder"
   },
   {
     "title": "Call Prefix Blocker",
     "text": "I built an Android app to block incoming calls matching user-defined prefixes using local storage and Android call screening. Android · Call Screening · SharedPreferences",
     "page": "projects",
-    "tags": "project application architecture demo source code",
+    "tags": "project application architecture demo source code Call Prefix Blocker  Call Screening   SharedPreferences",
     "url": "https://github.com/DynamicAk/call-prefix-blocker"
   },
   {
     "title": "WriteForMe — Whisper Flow",
     "text": "I built an offline Windows dictation app that transcribes speech and pastes text at the cursor, supporting English, Hindi and other languages. Python · Whisper · Speech Recognition",
     "page": "projects",
-    "tags": "project application architecture demo source code",
+    "tags": "project application architecture demo source code WriteForMe — Whisper Flow  Whisper   Speech Recognition",
     "url": "https://github.com/DynamicAk/WriteForMe"
   },
   {
@@ -186,5 +186,11 @@
     "text": "The portfolio sidebar provides email, résumé, LinkedIn, GitHub and LeetCode links. Use these to contact Abhishek or review his résumé.",
     "page": "about",
     "tags": "resume cv contact email linkedin github leetcode recruiter"
+  },
+  {
+    "title": "Portfolio designation",
+    "text": "Abhishek Kumar — AI and Data Engineer.",
+    "page": "about",
+    "tags": "role title designation professional profile"
   }
 ]
