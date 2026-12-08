@@ -39,7 +39,7 @@
   const name=value(document,'.sidebar .info-content .name');
   const profile=$('article[data-page="about"] > .about-text');
   add('Professional profile',[name,role,clean(profile?.textContent)].filter(Boolean).join(' — '),'about','about background engineer introduction hire profile role title designation');
-  for(const article of $('article[data-page]')){
+  for(const article of $$('article[data-page]')){
    const page=article.dataset.page;if(!pages.includes(page))continue;
    for(const section of article.querySelectorAll('section.timeline')){
     const heading=value(section,'.title-wrapper h3');
@@ -52,11 +52,11 @@
     if(/certification/i.test(heading)){const cert=section.querySelector('.about-text p');add(value(cert,'strong'),clean(cert?.textContent),page,'certification credential certified databricks')}
    }
   }
-  for(const metric of $('.ak-metric')){const label=value(metric,'span'),number=metric.querySelector('[data-final]')?.dataset.final;add(label,number?number+' '+label:'','about','impact achievement metrics '+label)}
+  for(const metric of $$('.ak-metric')){const label=value(metric,'span'),number=metric.querySelector('[data-final]')?.dataset.final;add(label,number?number+' '+label:'','about','impact achievement metrics '+label)}
   add('Contact and résumé','The portfolio sidebar provides email, résumé, LinkedIn, GitHub and LeetCode links.','about','resume cv contact email linkedin github recruiter');
   return rows;
  }
- function docs(){if(!docsPromise)docsPromise=Promise.resolve().then(()=>{const live=liveKnowledge();if(live.length<5)throw Error('Portfolio knowledge unavailable');return live}).catch(e=>{docsPromise=null;throw e});return docsPromise}
+ function docs(){if(!docsPromise)docsPromise=Promise.resolve().then(()=>{const live=liveKnowledge();if(live.length<5)throw Error('Portfolio knowledge unavailable');return live}).catch(async()=>{const response=await fetch(new URL('assets/data/portfolio-knowledge.json',document.baseURI));if(!response.ok)throw Error('Knowledge unavailable');const snapshot=await response.json();if(!Array.isArray(snapshot)||!snapshot.length)throw Error('Invalid knowledge snapshot');return snapshot}).catch(e=>{docsPromise=null;throw e});return docsPromise}
  function openChat(){if(!panel.hidden)return;priorFocus=document.activeElement;panel.hidden=false;launch.setAttribute('aria-expanded','true');question.focus()}
  function closeChat(){panel.hidden=true;launch.setAttribute('aria-expanded','false');if(priorFocus?.isConnected)priorFocus.focus();else launch.focus()}
  launch.addEventListener('click',()=>panel.hidden?openChat():closeChat());$$('[data-ak-open]').forEach(b=>b.addEventListener('click',openChat));$('#ak-chat-close').addEventListener('click',closeChat);
