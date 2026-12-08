@@ -10,7 +10,7 @@
  $$('[data-nav-link]').forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','#'+b.dataset.navLink);observeVisible()}));
  function syncHash(){if(pages.includes(location.hash.slice(1)))go(location.hash.slice(1))}
  addEventListener('hashchange',syncHash);
- const role=$('#ak-role-text'), roles=['Data Engineer','Software Engineer','AI & Data Enthusiast'];let ri=0;
+ const role=$('#ak-role-text'), roles=['AI and Data Engineer','Software Engineer','AI & Data Enthusiast'];let ri=0;
  if(role)setInterval(()=>{if(reduced.matches||document.hidden||!$('.about.active'))return;role.classList.remove('ak-role-slide');void role.offsetWidth;role.textContent=roles[++ri%roles.length];role.classList.add('ak-role-slide')},3200);
  function count(x){if(x.dataset.done)return;x.dataset.done='1';const end=Number(x.dataset.akCount),label=x.dataset.final;if(reduced.matches){x.textContent=label;return}const start=performance.now();function frame(t){const p=Math.min(1,(t-start)/1050),v=Math.round(end*(1-(1-p)**3));x.textContent=p===1?label:end===1000000?(v/1000000).toFixed(2)+'M+':label.includes('%')?v+'%':v+'+';if(p<1)requestAnimationFrame(frame)}requestAnimationFrame(frame)}
  let io=null;
