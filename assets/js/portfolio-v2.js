@@ -29,7 +29,34 @@
  $('#ak-terminal-clear').addEventListener('click',()=>run('clear'));
  const panel=$('#ak-chat'), launch=$('#ak-chat-launch'), log=$('#ak-chat-log'), question=$('#ak-question'), send=$('#ak-chat-send'), status=$('#ak-ai-mode'), enable=$('#ak-enable-ai');
  let docsPromise, previous='', busy=false, onDevice=false, session=null, generation=0, controller=null, priorFocus=null;
- function docs(){if(!docsPromise)docsPromise=fetch(new URL('assets/data/portfolio-knowledge.json',document.baseURI)).then(r=>{if(!r.ok)throw Error('Knowledge unavailable');return r.json()}).catch(e=>{docsPromise=null;throw e});return docsPromise}
+ // Build the primary knowledge index from the same public HTML visitors see.
+ function liveKnowledge(){
+  const rows=[];
+  const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
+  const value=(node,selector)=>clean(node?.querySelector(selector)?.textContent);
+  function add(title,text,page,tags,url){title=clean(title);text=clean(text);if(!title||!text)return;const row={title,text,page,tags:clean(tags)};if(url&&/^https:\/\//i.test(url))row.url=url;rows.push(row)}
+  const role=value(document,'.sidebar .info-content .title');
+  const name=value(document,'.sidebar .info-content .name');
+  const profile=$('article[data-page="about"] > .about-text');
+  add('Professional profile',[name,role,clean(profile?.textContent)].filter(Boolean).join(' — '),'about','about background engineer introduction hire profile role title designation');
+  for(const article of $('article[data-page]')){
+   const page=article.dataset.page;if(!pages.includes(page))continue;
+   for(const section of article.querySelectorAll('section.timeline')){
+    const heading=value(section,'.title-wrapper h3');
+    for(const item of section.querySelectorAll('.service-item,.timeline-item')){
+     const title=value(item,'.service-item-title,.timeline-item-title');
+     const parts=[...item.querySelectorAll('.service-item-text,.portfolio-tech,.timeline-text')].map(n=>n.matches('.timeline-text')&&n.querySelector('li')?[...n.querySelectorAll('li')].map(x=>clean(x.textContent)).join(' '):clean(n.textContent));
+     const date=value(item,':scope > span');const url=item.querySelector('a.portfolio-link')?.href;
+     add(title,[date,...parts].filter(Boolean).join(' '),page,heading+' '+(page==='projects'?'project application architecture demo source code':page==='experience'?'career internship work education experience':'skills expertise achievement'),url);
+    }
+    if(/certification/i.test(heading)){const cert=section.querySelector('.about-text p');add(value(cert,'strong'),clean(cert?.textContent),page,'certification credential certified databricks')}
+   }
+  }
+  for(const metric of $('.ak-metric')){const label=value(metric,'span'),number=metric.querySelector('[data-final]')?.dataset.final;add(label,number?number+' '+label:'','about','impact achievement metrics '+label)}
+  add('Contact and résumé','The portfolio sidebar provides email, résumé, LinkedIn, GitHub and LeetCode links.','about','resume cv contact email linkedin github recruiter');
+  return rows;
+ }
+ function docs(){if(!docsPromise)docsPromise=Promise.resolve().then(()=>{const live=liveKnowledge();if(live.length<5)throw Error('Portfolio knowledge unavailable');return live}).catch(e=>{docsPromise=null;throw e});return docsPromise}
  function openChat(){if(!panel.hidden)return;priorFocus=document.activeElement;panel.hidden=false;launch.setAttribute('aria-expanded','true');question.focus()}
  function closeChat(){panel.hidden=true;launch.setAttribute('aria-expanded','false');if(priorFocus?.isConnected)priorFocus.focus();else launch.focus()}
  launch.addEventListener('click',()=>panel.hidden?openChat():closeChat());$$('[data-ak-open]').forEach(b=>b.addEventListener('click',openChat));$('#ak-chat-close').addEventListener('click',closeChat);
