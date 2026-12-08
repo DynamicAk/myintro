@@ -2,7 +2,7 @@ name: Portfolio checks
 on:
   pull_request:
   push:
-    branches: [portfolio-2-premium-ai]
+    branches: [main, portfolio-2-premium-ai]
 permissions:
   contents: read
 jobs:
